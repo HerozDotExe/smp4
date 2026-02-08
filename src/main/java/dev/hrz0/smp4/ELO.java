@@ -25,10 +25,6 @@ public class ELO {
         Ra = Ra + K * (outcome - Pa);
         Rb = Rb + K * ((1 - outcome) - Pb);
 
-        // Print updated ratings
-        System.out.println("Updated Ratings:-");
-        System.out.println("Ra = " + Ra + " Rb = " + Rb);
-
         return new int[] {
                 (int) Ra, (int) Rb
         };
