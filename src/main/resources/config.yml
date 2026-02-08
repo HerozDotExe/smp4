@@ -10,3 +10,5 @@ killCommands:
 eggOwnerCommandInterval: 5
 eggOwnerCommands:
   - msg <owner> You have the egg!
+
+disableVaultLoot: true

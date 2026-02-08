@@ -2,6 +2,7 @@ package dev.hrz0.smp4;
 
 import dev.hrz0.smp4.Listeners.DeathListener;
 import dev.hrz0.smp4.Listeners.JoinListener;
+import dev.hrz0.smp4.Listeners.VaultChangeStateListener;
 import dev.hrz0.smp4.Listeners.WorldSaveListener;
 import dev.hrz0.smp4.States.States;
 import dev.hrz0.smp4.States.StatesParser;
@@ -46,6 +47,11 @@ public final class Smp4 extends JavaPlugin {
         manager.registerEvents(deathListener, this);
         JoinListener joinListener = new JoinListener(states, logger);
         manager.registerEvents(joinListener, this);
+
+        if (config.getBoolean("disableVaultLoot")) {
+            VaultChangeStateListener vaultChangeStateListener = new VaultChangeStateListener();
+            manager.registerEvents(vaultChangeStateListener, this);
+        }
 
         registerCommand(
                 "setranking",
