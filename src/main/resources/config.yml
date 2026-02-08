@@ -1,4 +1,6 @@
-# The command to run when a player kill another player.
-# <killer> and <killed> are replaced by players' name
-# Don't put / before the command
-kill-command: msg <killer> You killed <killer> !
+# List of commands to run when a player kill another player.
+# <killer> and <killed> are replaced by players' name.
+# Don't put / before commands.
+kill-commands:
+  - msg <killer> You killed <killed> !
+  - msg <killed> You got killed by <killer>
