@@ -23,7 +23,7 @@ permissions:
     default: false
 
   smp4.setranking:
-    default: true
+    default: false
 
   smp4.rankings:
     default: true
