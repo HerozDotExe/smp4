@@ -5,12 +5,17 @@ import dev.hrz0.smp4.Listeners.JoinListener;
 import dev.hrz0.smp4.Listeners.WorldSaveListener;
 import dev.hrz0.smp4.States.States;
 import dev.hrz0.smp4.States.StatesParser;
-import org.bukkit.configuration.Configuration;
+import org.bukkit.Bukkit;
 import org.bukkit.configuration.file.FileConfiguration;
+import org.bukkit.entity.Player;
 import org.bukkit.plugin.PluginManager;
 import org.bukkit.plugin.java.JavaPlugin;
+import org.bukkit.scheduler.BukkitRunnable;
 
 import java.io.IOException;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 import java.util.logging.Logger;
 
 public final class Smp4 extends JavaPlugin {
@@ -53,6 +58,28 @@ public final class Smp4 extends JavaPlugin {
         );
 
         Utilities.initScore();
+
+        new BukkitRunnable() {
+            @Override
+            public void run() {
+                Player eggOwner = null;
+
+                for (Player player : Bukkit.getOnlinePlayers()) {
+                    if (player.getScoreboardTags().contains("eggOwner")) {
+                        eggOwner = player;
+                        break;
+                    }
+                }
+
+                if (eggOwner != null) {
+                    List<String> commands = config.getStringList("eggOwnerCommands");
+                    Map<String, String> toFill = new HashMap<String, String>();
+
+                    toFill.put("<owner>", eggOwner.getName());
+                    Utilities.runCommands(commands, toFill);
+                }
+            }
+        }.runTaskTimer(this, 0L, config.getInt("eggOwnerCommandInterval") * 20L);
     }
 
     @Override

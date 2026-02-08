@@ -14,7 +14,9 @@ import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.entity.PlayerDeathEvent;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
@@ -63,14 +65,11 @@ public class DeathListener implements Listener {
 
             Utilities.announce(msg);
 
-            List<String> commands = config.getStringList("kill-commands");
-            commands = commands.stream().map(s -> {
-                return s.replaceAll("<killer>", killer.getName()).replaceAll("<killed>", killed.getName());
-            }).toList();
-
-            for (String command : commands) {
-                Bukkit.dispatchCommand(Bukkit.getConsoleSender(), command);
-            }
+            List<String> commands = config.getStringList("killCommands");
+            Map<String, String> toFill = new HashMap<String, String>();
+            toFill.put("<killer>", killer.getName());
+            toFill.put("<killed>", killed.getName());
+            Utilities.runCommands(commands, toFill);
         }
     }
 }

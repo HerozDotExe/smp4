@@ -2,11 +2,11 @@ package dev.hrz0.smp4;
 
 import net.kyori.adventure.text.Component;
 import org.bukkit.Bukkit;
+import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.entity.Player;
 import org.bukkit.scoreboard.*;
 
-import java.util.ArrayList;
-import java.util.List;
+import java.util.*;
 
 public class Utilities {
     static ScoreboardManager sm = Bukkit.getScoreboardManager();
@@ -33,5 +33,21 @@ public class Utilities {
     public static void setScore(Player player, int value) {
         Score score = elo.getScore(player);
         score.setScore(value);
+    }
+
+    public static void runCommands(List<String> commands, Map<String, String> toFill) {
+        commands = commands.stream().map(s -> {
+            for (Map.Entry<String, String> filler : toFill.entrySet()) {
+                String key = filler.getKey();
+                String value = filler.getValue();
+
+                s = s.replaceAll(key, value);
+            }
+            return s;
+        }).toList();
+
+        for (String command : commands) {
+            Bukkit.dispatchCommand(Bukkit.getConsoleSender(), command);
+        }
     }
 }
