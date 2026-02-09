@@ -2,18 +2,19 @@
 # <killer> and <killed> are replaced by players' name.
 # Don't put / before commands.
 killCommands:
-  - msg <killer> You killed <killed> !
-  - msg <killed> You got killed by <killer>
 
 # Percent of killed's money to take
 percentOfMoneyToTakeOnKills: 25
 # Constant used to multiply eloGain with, the result being the amount of money given to the killer
 moneyMultiplier: 20
 
-# List of commands to run every eggOwnerCommandInterval s
+# List of commands to run every eggOwnerCommandInterval (in seconds)
 # <owner> will be replaced by the current egg owner's name
 eggOwnerCommandInterval: 5
 eggOwnerCommands:
-  - msg <owner> You have the egg!
+# How much elo should be given to players holding the dragon egg every eggOwnerCommandInterval
+eloGainWhenHoldingEgg: 10
+# How much money should be given to players holding the dragon egg every eggOwnerCommandInterval
+moneyGainWhenHoldingEgg: 100
 
 disableVaultLoot: true

@@ -6,6 +6,8 @@ import dev.hrz0.smp4.Listeners.VaultChangeStateListener;
 import dev.hrz0.smp4.Listeners.WorldSaveListener;
 import dev.hrz0.smp4.States.States;
 import dev.hrz0.smp4.States.StatesParser;
+import org.black_ixx.playerpoints.PlayerPoints;
+import org.black_ixx.playerpoints.PlayerPointsAPI;
 import org.bukkit.Bukkit;
 import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.entity.Player;
@@ -82,7 +84,20 @@ public final class Smp4 extends JavaPlugin {
                     Map<String, String> toFill = new HashMap<String, String>();
 
                     toFill.put("<owner>", eggOwner.getName());
-                    //Utilities.runCommands(commands, toFill);
+                    Utilities.runCommands(commands, toFill);
+
+                    int eloGain = config.getInt("eloGainWhenHoldingEgg");
+                    int currentElo = states.rankings.getPlayerRanking(eggOwner);
+                    states.rankings.setPlayerRanking(eggOwner, currentElo + eloGain);
+
+
+                    PlayerPointsAPI pointsAPI = PlayerPoints.getInstance().getAPI();
+                    if (pointsAPI != null) {
+                        int moneyGain = config.getInt("moneyGainWhenHoldingEgg");
+                        pointsAPI.give(eggOwner.getUniqueId(), moneyGain);
+
+                        eggOwner.sendRichMessage(String.format("[SMP4] <dark_purple>You received %s ELO and %s points for holding the egg.</dark_purple>", eloGain, moneyGain));
+                    }
                 }
             }
         }.runTaskTimer(this, 0L, config.getInt("eggOwnerCommandInterval") * 20L);

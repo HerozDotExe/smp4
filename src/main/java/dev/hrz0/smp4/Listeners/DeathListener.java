@@ -78,13 +78,17 @@ public class DeathListener implements Listener {
                 if (this.pointsAPI != null) {
                     // Take money
                     double money = pointsAPI.look(killed.getUniqueId());
-                    money = money * ((double) (100 - config.getInt("percentOfMoneyToTakeOnKills")) / 100);
-                    pointsAPI.set(killed.getUniqueId(), (int) money);
+                    double newMoney = money * ((double) (100 - config.getInt("percentOfMoneyToTakeOnKills")) / 100);
+                    pointsAPI.set(killed.getUniqueId(), (int) newMoney);
+
+                    killed.sendRichMessage(String.format("[SMP4] <dark_purple>You lost %s points by getting killed by %s (%s->%s).</dark_purple>", money - newMoney, killed.getName(), money, newMoney));
 
                     // Give money
-                    int eloGain = newRankings[1] - killerRanking;
+                    int moneyGain = newRankings[1] - killerRanking;
                     int multiplier = config.getInt("moneyMultiplier");
-                    pointsAPI.give(killer.getUniqueId(), eloGain*multiplier);
+                    pointsAPI.give(killer.getUniqueId(), moneyGain*multiplier);
+
+                    killer.sendRichMessage(String.format("[SMP4] <dark_purple>You received %s points for killing %s.</dark_purple>", moneyGain*multiplier, killed.getName()));
                 }
             }
 
