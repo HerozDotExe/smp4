@@ -7,6 +7,8 @@ killCommands:
 
 # Percent of killed's money to take
 percentOfMoneyToTakeOnKills: 25
+# Constant used to multiply eloGain with, the result being the amount of money given to the killer
+moneyMultiplier: 20
 
 # List of commands to run every eggOwnerCommandInterval s
 # <owner> will be replaced by the current egg owner's name

@@ -20,7 +20,7 @@ permissions:
     children:
       smp4.setranking: true
       smp4.rankings: true
-    default: false
+    default: true
 
   smp4.setranking:
     default: false
