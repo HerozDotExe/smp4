@@ -5,6 +5,9 @@ killCommands:
   - msg <killer> You killed <killed> !
   - msg <killed> You got killed by <killer>
 
+# Percent of killed's money to take
+percentOfMoneyToTakeOnKills: 25
+
 # List of commands to run every eggOwnerCommandInterval s
 # <owner> will be replaced by the current egg owner's name
 eggOwnerCommandInterval: 5

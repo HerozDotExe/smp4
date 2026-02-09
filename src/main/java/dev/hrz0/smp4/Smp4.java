@@ -82,7 +82,7 @@ public final class Smp4 extends JavaPlugin {
                     Map<String, String> toFill = new HashMap<String, String>();
 
                     toFill.put("<owner>", eggOwner.getName());
-                    Utilities.runCommands(commands, toFill);
+                    //Utilities.runCommands(commands, toFill);
                 }
             }
         }.runTaskTimer(this, 0L, config.getInt("eggOwnerCommandInterval") * 20L);

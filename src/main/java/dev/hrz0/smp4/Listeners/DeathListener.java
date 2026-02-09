@@ -5,6 +5,8 @@ import dev.hrz0.smp4.States.States;
 import dev.hrz0.smp4.Utilities;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.minimessage.MiniMessage;
+import org.black_ixx.playerpoints.PlayerPoints;
+import org.black_ixx.playerpoints.PlayerPointsAPI;
 import org.bukkit.Bukkit;
 import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.entity.EntityType;
@@ -24,6 +26,7 @@ public class DeathListener implements Listener {
     private final States states;
     private final Logger logger;
     private final FileConfiguration config;
+    private PlayerPointsAPI pointsAPI;
 
     public DeathListener(States states, Logger logger, FileConfiguration config) {
         this.states = states;
@@ -70,6 +73,16 @@ public class DeathListener implements Listener {
             toFill.put("<killer>", killer.getName());
             toFill.put("<killed>", killed.getName());
             Utilities.runCommands(commands, toFill);
+
+            if (Bukkit.getPluginManager().isPluginEnabled("PlayerPoints")) {
+                this.pointsAPI = PlayerPoints.getInstance().getAPI();
+
+                if (this.pointsAPI != null) {
+                    double money = pointsAPI.look(killed.getUniqueId());
+                    money = money * ((double) (100 - config.getInt("percentOfMoneyToTakeOnKills")) / 100);
+                    pointsAPI.set(killed.getUniqueId(), (int) money);
+                }
+            }
         }
     }
 }
