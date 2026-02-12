@@ -2,7 +2,7 @@ package dev.hrz0.smp4;
 
 import dev.hrz0.smp4.Listeners.DeathListener;
 import dev.hrz0.smp4.Listeners.JoinListener;
-import dev.hrz0.smp4.Listeners.VaultChangeStateListener;
+import dev.hrz0.smp4.Listeners.BlockDispenseLootListener;
 import dev.hrz0.smp4.Listeners.WorldSaveListener;
 import dev.hrz0.smp4.States.States;
 import dev.hrz0.smp4.States.StatesParser;
@@ -50,9 +50,9 @@ public final class Smp4 extends JavaPlugin {
         JoinListener joinListener = new JoinListener(states, logger);
         manager.registerEvents(joinListener, this);
 
-        if (config.getBoolean("disableVaultLoot")) {
-            VaultChangeStateListener vaultChangeStateListener = new VaultChangeStateListener();
-            manager.registerEvents(vaultChangeStateListener, this);
+        if (config.getBoolean("preventMaceLoot")) {
+            BlockDispenseLootListener blockDispenseLootListener = new BlockDispenseLootListener(logger);
+            manager.registerEvents(blockDispenseLootListener, this);
         }
 
         registerCommand(
@@ -81,7 +81,7 @@ public final class Smp4 extends JavaPlugin {
 
                 if (eggOwner != null) {
                     List<String> commands = config.getStringList("eggOwnerCommands");
-                    Map<String, String> toFill = new HashMap<String, String>();
+                    Map<String, String> toFill = new HashMap<>();
 
                     toFill.put("<owner>", eggOwner.getName());
                     Utilities.runCommands(commands, toFill);

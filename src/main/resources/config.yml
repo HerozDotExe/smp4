@@ -17,4 +17,4 @@ eloGainWhenHoldingEgg: 10
 # How much money should be given to players holding the dragon egg every eggOwnerCommandInterval
 moneyGainWhenHoldingEgg: 100
 
-disableVaultLoot: true
+preventMaceLoot: true
