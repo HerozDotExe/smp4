@@ -4,26 +4,35 @@ main: dev.hrz0.smp4.Smp4
 api-version: '1.21'
 
 commands:
-  setranking:
-    description: Set the ranking of a player to a another value
+  setworth:
+    description: Set the worth of a player to a another value
     usage: /<command> <player> <value>
-    permission: smp4.setranking
+    permission: smp4.setworth
     permission-message: You don't have the permission to do this.
-  rankings:
-    description: Show rankings of players
+  worths:
+    description: Show worths leaderboard
     usage: /<command>
-    permission: smp4.rankings
+    permission: smp4.worths
+    permission-message: You don't have the permission to do this.
+  worth:
+    description: Show your worth
+    usage: /<command>
+    permission: smp4.worth
     permission-message: You don't have the permission to do this.
 
 permissions:
   smp4.*:
     children:
-      smp4.setranking: true
-      smp4.rankings: true
-    default: true
-
-  smp4.setranking:
+      smp4.setworth: true
+      smp4.worths: true
+      smp4.worth: true
     default: false
 
-  smp4.rankings:
+  smp4.setworth:
+    default: false
+
+  smp4.worths:
+    default: true
+
+  smp4.worth:
     default: true

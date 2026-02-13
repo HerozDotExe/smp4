@@ -27,16 +27,16 @@ public class JoinListener implements Listener {
     public void onPlayerJoin(PlayerJoinEvent event) {
         Player player = event.getPlayer();
 
-        Integer rank = states.rankings.getPlayerRanking(player);
+        Integer worth = states.worths.getPlayerWorth(player);
 
-        if (rank == null) {
-            this.states.rankings.setPlayerRanking(player, 1000);
-            rank = 1000;
+        if (worth == null) {
+            this.states.worths.setPlayerWorth(player, 1000);
+            worth = 1000;
         } else {
-            logger.info(String.format("%s has a ranking of %s", player.getName(), rank));
+            logger.info(String.format("%s has a ranking of %s", player.getName(), worth));
         }
 
-        Utilities.setScore(player, rank);
+        Utilities.setScore(player, worth);
         states.usernameCache.cachePlayerUsername(player.getUniqueId(), player.getName());
     }
 }

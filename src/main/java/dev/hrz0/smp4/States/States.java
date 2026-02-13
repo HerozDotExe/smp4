@@ -10,14 +10,16 @@ import java.util.logging.Logger;
 
 public class States {
 
-    public Rankings rankings;
     public UsernameCache usernameCache;
+    public KDR kdr;
+    public Worths worths;
 
     public States(JavaPlugin plugin, Logger logger) throws IOException {
         Path statesPath = StatesParser.getStatesPath(plugin);
 
-        this.rankings = new Rankings();
         this.usernameCache = new UsernameCache();
+        this.kdr = new KDR();
+        this.worths = new Worths();
 
         logger.log(Level.INFO, "Saving empty states");
         StatesParser.save(statesPath, this);

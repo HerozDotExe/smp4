@@ -24,7 +24,7 @@ public class LeaderboardCommand implements BasicCommand {
 
         StringBuilder leaderboard = new StringBuilder("<yellow><white>[</white><dark_red>ELO</dark_red><white>]</white> <u>ELO Leaderboards:</u>\n");
 
-        ArrayList<Map.Entry<String, Integer>> players = new ArrayList<>(states.rankings.entrySet());
+        ArrayList<Map.Entry<String, Integer>> players = new ArrayList<>(states.worths.entrySet());
 
         players.sort(Collections.reverseOrder(Map.Entry.comparingByValue()));
 
@@ -44,6 +44,6 @@ public class LeaderboardCommand implements BasicCommand {
 
     @Override
     public @Nullable String permission() {
-        return "smp4.rankings";
+        return "smp4.worths";
     }
 }

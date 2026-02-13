@@ -56,13 +56,18 @@ public final class Smp4 extends JavaPlugin {
         }
 
         registerCommand(
-                "setranking",
-                new SetRankingCommand(states)
+                "setworth",
+                new SetWorthCommand(states)
         );
 
         registerCommand(
-                "rankings",
+                "worths",
                 new LeaderboardCommand(states)
+        );
+
+        registerCommand(
+                "worth",
+                new WorthCommand(states)
         );
 
         Utilities.initScore();
@@ -86,9 +91,9 @@ public final class Smp4 extends JavaPlugin {
                     toFill.put("<owner>", eggOwner.getName());
                     Utilities.runCommands(commands, toFill);
 
-                    int eloGain = config.getInt("eloGainWhenHoldingEgg");
-                    int currentElo = states.rankings.getPlayerRanking(eggOwner);
-                    states.rankings.setPlayerRanking(eggOwner, currentElo + eloGain);
+                    int worthGain = config.getInt("worthGainWhenHoldingEgg");
+                    int currentWorth = states.worths.getPlayerWorth(eggOwner);
+                    states.worths.setPlayerWorth(eggOwner, currentWorth + worthGain);
 
 
                     PlayerPointsAPI pointsAPI = PlayerPoints.getInstance().getAPI();
@@ -96,11 +101,33 @@ public final class Smp4 extends JavaPlugin {
                         int moneyGain = config.getInt("moneyGainWhenHoldingEgg");
                         pointsAPI.give(eggOwner.getUniqueId(), moneyGain);
 
-                        eggOwner.sendRichMessage(String.format("[SMP4] <dark_purple>You received %s ELO and %s points for holding the egg.</dark_purple>", eloGain, moneyGain));
+                        eggOwner.sendRichMessage(String.format("[SMP4] <dark_purple>You received %s worth and %s points for holding the egg.</dark_purple>", worthGain, moneyGain));
                     }
+
+                    Utilities.setScore(eggOwner, states.worths.getPlayerWorth(eggOwner));
                 }
             }
         }.runTaskTimer(this, 0L, config.getInt("eggOwnerCommandInterval") * 20L);
+
+        new BukkitRunnable() {
+            @Override
+            public void run() {
+                for (Player p : Bukkit.getOnlinePlayers()) {
+                    float kdr = states.kdr.getPlayerKDR(p);
+                    int maxKDR = config.getInt("maxKDR");
+                    if (kdr > maxKDR) {
+                        kdr = maxKDR;
+                    }
+
+                    int worthIncrease = (int) (config.getInt("startingWorthIncrease") *  kdr);
+                    states.worths.addToPlayerWorth(p, worthIncrease);
+                    p.sendRichMessage(String.format("[SMP4] <gold>Your worth increased by %s.</gold>", worthIncrease));
+
+                    Utilities.setScore(p, states.worths.getPlayerWorth(p));
+                }
+
+            }
+        }.runTaskTimer(this, 0L, config.getInt("worthUpdateInterval") * 20L);
     }
 
     @Override

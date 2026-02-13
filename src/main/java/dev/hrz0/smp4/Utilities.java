@@ -11,7 +11,7 @@ import java.util.*;
 public class Utilities {
     static ScoreboardManager sm = Bukkit.getScoreboardManager();
     static Scoreboard s = sm.getMainScoreboard();
-    static Objective elo = s.getObjective("elo");
+    static Objective elo = s.getObjective("worth");
 
     public static void announce(Component message) {
         List<Player> players = new ArrayList<>(Bukkit.getOnlinePlayers());
@@ -23,8 +23,8 @@ public class Utilities {
 
     public static void initScore() {
         if (elo == null) {
-            s.registerNewObjective("elo", Criteria.DUMMY, Component.text("ELO"), RenderType.INTEGER);
-            elo = s.getObjective("elo");
+            s.registerNewObjective("worth", Criteria.DUMMY, Component.text("worth"), RenderType.INTEGER);
+            elo = s.getObjective("worth");
         }
 
         elo.setDisplaySlot(DisplaySlot.BELOW_NAME);

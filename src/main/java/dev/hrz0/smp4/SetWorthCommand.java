@@ -4,15 +4,19 @@ import dev.hrz0.smp4.States.States;
 import io.papermc.paper.command.brigadier.BasicCommand;
 import io.papermc.paper.command.brigadier.CommandSourceStack;
 import org.bukkit.Bukkit;
+import org.bukkit.OfflinePlayer;
 import org.bukkit.entity.Player;
 import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
+import java.nio.charset.StandardCharsets;
+import java.util.UUID;
+
 @NullMarked
-public class SetRankingCommand implements BasicCommand {
+public class SetWorthCommand implements BasicCommand {
     States states;
 
-    public SetRankingCommand(States states) {
+    public SetWorthCommand(States states) {
         this.states = states;
     }
 
@@ -23,12 +27,14 @@ public class SetRankingCommand implements BasicCommand {
             return;
         }
 
-        Player target = Bukkit.getPlayer(args[0]);
-        int ranking = Integer.parseInt(args[1]);
+        UUID targetUUID = UUID.nameUUIDFromBytes(("OfflinePlayer:" + args[0]).getBytes(StandardCharsets.UTF_8));
+        int worth = Integer.parseInt(args[1]);
 
-        if (target != null) {
-            states.rankings.setPlayerRanking(target, ranking);
-            source.getSender().sendRichMessage("<green> Ranking changed!");
+        source.getSender().sendMessage(String.format("%s %s", targetUUID, worth));
+
+        if (states.worths.containsKey(targetUUID.toString())) {
+            states.worths.setPlayerWorth(targetUUID, worth);
+            source.getSender().sendRichMessage("<green>Worth changed!");
         } else {
             source.getSender().sendRichMessage("<red>Player not found!");
         }
@@ -36,6 +42,6 @@ public class SetRankingCommand implements BasicCommand {
 
     @Override
     public @Nullable String permission() {
-        return "smp4.setranking";
+        return "smp4.setworth";
     }
 }

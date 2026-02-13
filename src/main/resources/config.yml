@@ -5,16 +5,21 @@ killCommands:
 
 # Percent of killed's money to take
 percentOfMoneyToTakeOnKills: 25
-# Constant used to multiply eloGain with, the result being the amount of money given to the killer
-moneyMultiplier: 20
 
 # List of commands to run every eggOwnerCommandInterval (in seconds)
 # <owner> will be replaced by the current egg owner's name
 eggOwnerCommandInterval: 5
 eggOwnerCommands:
-# How much elo should be given to players holding the dragon egg every eggOwnerCommandInterval
-eloGainWhenHoldingEgg: 10
+# How much worth should be given to players holding the dragon egg every eggOwnerCommandInterval
+worthGainWhenHoldingEgg: 10
 # How much money should be given to players holding the dragon egg every eggOwnerCommandInterval
 moneyGainWhenHoldingEgg: 100
+
+# When to update players worth depending on their kdr (in s)
+worthUpdateInterval: 10
+# Base worth added (before multiplying by their kdr)
+startingWorthIncrease: 10
+# KDR cap
+maxKDR: 5
 
 preventMaceLoot: true
