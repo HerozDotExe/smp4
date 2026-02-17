@@ -13,6 +13,7 @@ public class States {
     public UsernameCache usernameCache;
     public KDR kdr;
     public Worths worths;
+    public KillsHistory killsHistory;
 
     public States(JavaPlugin plugin, Logger logger) throws IOException {
         Path statesPath = StatesParser.getStatesPath(plugin);
@@ -20,6 +21,7 @@ public class States {
         this.usernameCache = new UsernameCache();
         this.kdr = new KDR();
         this.worths = new Worths();
+        this.killsHistory = new KillsHistory();
 
         logger.log(Level.INFO, "Saving empty states");
         StatesParser.save(statesPath, this);

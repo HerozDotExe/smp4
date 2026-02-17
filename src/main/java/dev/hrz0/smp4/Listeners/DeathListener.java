@@ -13,15 +13,18 @@ import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.entity.PlayerDeathEvent;
 
+import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.logging.Logger;
 
 public class DeathListener implements Listener {
     private final States states;
     private final FileConfiguration config;
+    private final Logger logger;
 
     public DeathListener(States states, Logger logger, FileConfiguration config) {
         this.states = states;
         this.config = config;
+        this.logger = logger;
     }
 
     /**
@@ -32,29 +35,48 @@ public class DeathListener implements Listener {
         Player killed = event.getEntity().getPlayer();
         Player killer = event.getEntity().getKiller();
 
+        AtomicBoolean isRevenge = new AtomicBoolean(false);
+
         if (killed != null && killer != null && killer.getType().equals(EntityType.PLAYER)) {
-            if (Bukkit.getPluginManager().isPluginEnabled("PlayerPoints")) {
-                PlayerPointsAPI pointsAPI = PlayerPoints.getInstance().getAPI();
+            states.killsHistory.forEach((kr, kd) -> {
+                if(killed.getUniqueId().toString().equals(kr) && killer.getUniqueId().toString().equals(kd)) {
+                    isRevenge.set(true);
+                    states.killsHistory.updateLastKill(kr, "");
+                    //killer.sendMessage(kr, kd, states.killsHistory.getLastKill(killer), killed.getUniqueId().toString());
+                }
+            });
 
-                int killedWorth = states.worths.getPlayerWorth(killed);
-                pointsAPI.give(killer.getUniqueId(), killedWorth);
-                killer.sendRichMessage(String.format("[SMP4] <gold>You got %s points from killing %s.</gold>", killedWorth, killed.getName()));
-                states.worths.setPlayerWorth(killed, 0);
-                killed.sendRichMessage("[SMP4] <gold>Your worth got reset to 0.</gold>");
+            logger.info(String.format("Revenge : %s, Same kill: %s", isRevenge.get(), !states.killsHistory.getLastKill(killer.getUniqueId().toString()).equals(killed.getUniqueId().toString())));
+            if (isRevenge.get() || !states.killsHistory.getLastKill(killer.getUniqueId().toString()).equals(killed.getUniqueId().toString())) {
+                if (Bukkit.getPluginManager().isPluginEnabled("PlayerPoints")) {
+                    PlayerPointsAPI pointsAPI = PlayerPoints.getInstance().getAPI();
 
-                // Take money
-                double money = pointsAPI.look(killed.getUniqueId());
-                double newMoney = money * ((double) (100 - config.getInt("percentOfMoneyToTakeOnKills")) / 100);
-                pointsAPI.set(killed.getUniqueId(), (int) newMoney);
-                killed.sendRichMessage(String.format("[SMP4] <gold>You lost %s%% points from dying to %s.</gold>", money-newMoney, killer));
+                    int killedWorth = states.worths.getPlayerWorth(killed);
+                    pointsAPI.give(killer.getUniqueId(), killedWorth);
+                    killer.sendRichMessage(String.format("[SMP4] <gold>You got %s points from killing %s.</gold>", killedWorth, killed.getName()));
+                    states.worths.setPlayerWorth(killed, 0);
+                    killed.sendRichMessage("[SMP4] <gold>Your worth got reset to 0.</gold>");
 
-                states.kdr.increasePlayerDeaths(killed);
-                killed.sendRichMessage("[SMP4] <gold>Your kdr has been updated.</gold>");
-                states.kdr.increasePlayerKills(killer);
-                killer.sendRichMessage("[SMP4] <gold>Your kdr has been updated.</gold>");
+                    // Take money
+                    double money = pointsAPI.look(killed.getUniqueId());
+                    double newMoney = money * ((double) (100 - config.getInt("percentOfMoneyToTakeOnKills")) / 100);
+                    pointsAPI.set(killed.getUniqueId(), (int) newMoney);
+                    killed.sendRichMessage(String.format("[SMP4] <gold>You lost %s%% points from dying to %s.</gold>", money - newMoney, killer));
 
-                Utilities.setScore(killed, 0);
+                    states.kdr.increasePlayerDeaths(killed);
+                    killed.sendRichMessage("[SMP4] <gold>Your kdr has been updated.</gold>");
+                    states.kdr.increasePlayerKills(killer);
+                    killer.sendRichMessage("[SMP4] <gold>Your kdr has been updated.</gold>");
+
+                    Utilities.setScore(killed, 0);
+                }
+            } else {
+                killer.sendRichMessage("[SMP4] <gold>You've killed this player too recently.</gold>");
             }
+
+            states.killsHistory.updateLastKill(killer.getUniqueId().toString(), killed.getUniqueId().toString());
+
+            this.logger.info(states.killsHistory.toString());
         }
     }
 
